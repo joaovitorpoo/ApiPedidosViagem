@@ -33,7 +33,6 @@ Dentro do container:
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --force
 exit
 ```
 
@@ -54,11 +53,6 @@ docker compose down
 
 Crie o arquivo `.env` a partir do exemplo:
 
-```bash
-cp .env.example .env
-php artisan key:generate
-```
-
 Principais variáveis:
 
 | Variável | Descrição | Exemplo (Docker) |
@@ -78,6 +72,11 @@ Esses valores devem bater com o serviço **mysql** do `docker-compose.yml`:
 - Database: `laravel`
 - User: `laravel`
 - Password: `secret`
+
+```bash
+    docker compose up -d
+    docker compose exec app bash
+```
 
 ### Banco de dados
 
